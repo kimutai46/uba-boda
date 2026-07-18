@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Uber Boda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-motorcycle me-2"></i>Uber Boda
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item" id="nav-logout"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">
+                            <i class="fas fa-user-circle"></i> <span id="user-name">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="request">
+                                <i class="fas fa-motorcycle me-2"></i>Request Ride
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="active">
+                                <i class="fas fa-clock me-2"></i>Active Rides
+                                <span class="badge bg-danger ms-2" id="active-count">0</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="history">
+                                <i class="fas fa-history me-2"></i>Ride History
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="payments">
+                                <i class="fas fa-wallet me-2"></i>Payments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="settings">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <!-- Request Ride Section -->
+                <div id="section-request" class="section-content">
+                    <h2 class="mb-4">Request a Ride</h2>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <div id="map" style="height: 400px; border-radius: 8px; margin-bottom: 20px;"></div>
+                                    <form id="rideRequestForm">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label">Pickup Location</label>
+                                                <input type="text" class="form-control" id="pickup-input" placeholder="Enter pickup address" required>
+                                                <input type="hidden" id="pickup-lat">
+                                                <input type="hidden" id="pickup-lng">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Dropoff Location</label>
+                                                <input type="text" class="form-control" id="dropoff-input" placeholder="Enter dropoff address" required>
+                                                <input type="hidden" id="dropoff-lat">
+                                                <input type="hidden" id="dropoff-lng">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Payment Method</label>
+                                                <select class="form-select" id="payment-method">
+                                                    <option value="cash">Cash</option>
+                                                    <option value="mpesa">M-Pesa</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label">Emergency Contact</label>
+                                                <input type="text" class="form-control" id="emergency-contact" placeholder="Emergency phone number">
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="submit" class="btn btn-warning w-100">
+                                                    <i class="fas fa-motorcycle me-2"></i>Request Ride
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <div id="ride-estimate" class="mt-3" style="display:none;">
+                                        <div class="alert alert-info">
+                                            <h6>Ride Estimate</h6>
+                                            <div class="row">
+                                                <div class="col-md-4"><strong>Distance:</strong> <span id="est-distance"></span> km</div>
+                                                <div class="col-md-4"><strong>Duration:</strong> <span id="est-duration"></span> min</div>
+                                                <div class="col-md-4"><strong>Fare:</strong> KES <span id="est-fare"></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ride-response" class="mt-3" style="display:none;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Quick Stats</h5>
+                                    <div class="stats-container">
+                                        <div class="stat-item d-flex justify-content-between py-2 border-bottom">
+                                            <span>Total Rides</span>
+                                            <strong id="stat-total-rides">0</strong>
+                                        </div>
+                                        <div class="stat-item d-flex justify-content-between py-2 border-bottom">
+                                            <span>Completed</span>
+                                            <strong id="stat-completed">0</strong>
+                                        </div>
+                                        <div class="stat-item d-flex justify-content-between py-2 border-bottom">
+                                            <span>Rating</span>
+                                            <strong id="stat-rating">0.0 <i class="fas fa-star text-warning"></i></strong>
+                                        </div>
+                                        <div class="stat-item d-flex justify-content-between py-2">
+                                            <span>Active Rides</span>
+                                            <strong id="stat-active">0</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card shadow-sm mt-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Safety Features</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Real-time GPS Tracking</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Emergency Contact</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Verified Riders</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Trip Sharing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Rides Section -->
+                <div id="section-active" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Active Rides</h2>
+                    <div id="active-rides-list">
+                        <div class="text-center py-5">
+                            <i class="fas fa-motorcycle fa-4x text-muted mb-3"></i>
+                            <p class="text-muted">No active rides</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ride History Section -->
+                <div id="section-history" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Ride History</h2>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" id="history-search" placeholder="Search rides...">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="history-filter">
+                                <option value="">All Status</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                                <option value="in_progress">In Progress</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <button class="btn btn-outline-secondary" onclick="loadRideHistory()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div id="history-list"></div>
+                </div>
+
+                <!-- Payments Section -->
+                <div id="section-payments" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Payments</h2>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card bg-success text-white">
+                                <div class="card-body">
+                                    <h6>Total Spent</h6>
+                                    <h3>KES <span id="total-spent">0.00</span></h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-info text-white">
+                                <div class="card-body">
+                                    <h6>Pending Payments</h6>
+                                    <h3>KES <span id="pending-payments">0.00</span></h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="payment-history"></div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="section-settings" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Settings</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form id="settingsForm">
+                                <h5>Profile Settings</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="settings-firstname">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="settings-lastname">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="settings-email">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Emergency Contact</label>
+                                        <input type="text" class="form-control" id="settings-emergency">
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-warning">Update Profile</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <hr>
+                            <h5>Change Password</h5>
+                            <form id="passwordForm">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Current Password</label>
+                                        <input type="password" class="form-control" id="current-password" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">New Password</label>
+                                        <input type="password" class="form-control" id="new-password" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Confirm Password</label>
+                                        <input type="password" class="form-control" id="confirm-password" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-warning">Change Password</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-circle me-2"></i>Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="profile-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/rides.js"></script>
+    <script src="/static/js/map.js"></script>
+</body>
+</html>

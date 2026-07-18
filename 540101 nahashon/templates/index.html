@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Boda - Smart Ride-Hailing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-motorcycle me-2"></i>Uber Boda
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#auth">Join</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero py-5" id="hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <span class="badge rounded-pill badge-soft">Trusted by Nairobi riders & commuters</span>
+                        <h1 class="display-4 fw-bold mt-3">Fast, safe, and stylish rides in minutes.</h1>
+                        <p class="lead mt-3 text-muted">Book verified boda rides, receive live updates, and move around the city with confidence.</p>
+                        <div class="hero-actions mt-4">
+                            <a class="btn btn-warning btn-lg me-3" href="#auth">Get started</a>
+                            <a class="btn btn-outline-light btn-lg" href="/dashboard">Explore dashboard</a>
+                        </div>
+                        <div class="hero-stats mt-4 d-flex flex-wrap gap-3">
+                            <div class="stat-pill"><strong>24/7</strong><span>Support</span></div>
+                            <div class="stat-pill"><strong>4.9/5</strong><span>Average rating</span></div>
+                            <div class="stat-pill"><strong>5 min</strong><span>Average pickup</span></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="hero-card">
+                            <div class="hero-card-top">
+                                <span class="status-dot"></span>
+                                <span>Live ride availability</span>
+                            </div>
+                            <h3 class="mt-3">Your next trip is just a tap away</h3>
+                            <p class="text-muted">Choose your pickup, confirm your destination, and ride with a verified partner.</p>
+                            <div class="mini-map">
+                                <div class="map-pin"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5" id="features">
+            <div class="section-heading text-center mb-4">
+                <h2 class="fw-bold">Why people love Uber Boda</h2>
+                <p class="text-muted">A dependable ride experience built for speed and comfort.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-shield-alt icon"></i>
+                        <h4>Verified riders</h4>
+                        <p>Every rider is vetted and monitored so every trip feels safer.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-bolt icon"></i>
+                        <h4>Lightning fast booking</h4>
+                        <p>Secure your ride in seconds and get real-time travel updates.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100">
+                        <i class="fas fa-wallet icon"></i>
+                        <h4>Flexible payments</h4>
+                        <p>Pay with cash or M-Pesa and review your ride history anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5" id="auth">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="auth-info-card h-100">
+                        <h2 class="fw-bold">Join the ride revolution</h2>
+                        <p class="text-muted">Sign in to continue your trip or create an account to begin riding with confidence.</p>
+                        <ul class="list-unstyled mt-4">
+                            <li><i class="fas fa-check-circle me-2"></i>Instant login with your phone number</li>
+                            <li><i class="fas fa-check-circle me-2"></i>Track rides without leaving the app</li>
+                            <li><i class="fas fa-check-circle me-2"></i>Enjoy a friendly, modern experience</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="auth-card">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" data-target="login-form">Login</button>
+                            <button class="auth-tab" data-target="register-form">Register</button>
+                        </div>
+                        <div id="authMessage" class="alert d-none" role="alert"></div>
+                        <form id="login-form" class="auth-form active">
+                            <div class="mb-3">
+                                <label for="loginPhone" class="form-label">Phone number</label>
+                                <input type="text" class="form-control" id="loginPhone" placeholder="e.g. +254700000000" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPassword" required>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100">Sign in</button>
+                        </form>
+                        <form id="register-form" class="auth-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3 mt-3">
+                                <label for="registerPhone" class="form-label">Phone number</label>
+                                <input type="text" class="form-control" id="registerPhone" placeholder="e.g. +254700000000" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email (optional)</label>
+                                <input type="email" class="form-control" id="email" placeholder="you@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label for="registerPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="registerPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userType" class="form-label">Account type</label>
+                                <select class="form-select" id="userType">
+                                    <option value="passenger">Passenger</option>
+                                    <option value="rider">Rider</option>
+                                </select>
+                            </div>
+                            <div id="riderFields" class="border rounded p-3 mt-2 d-none">
+                                <h6 class="fw-bold mb-3">Rider details</h6>
+                                <div class="mb-3">
+                                    <label for="licenseNumber" class="form-label">Driving license number</label>
+                                    <input type="text" class="form-control" id="licenseNumber">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="motorcycleReg" class="form-label">Motorcycle registration</label>
+                                    <input type="text" class="form-control" id="motorcycleReg">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="motorcycleModel" class="form-label">Motorcycle model</label>
+                                    <input type="text" class="form-control" id="motorcycleModel">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="motorcycleColor" class="form-label">Motorcycle color (optional)</label>
+                                    <input type="text" class="form-control" id="motorcycleColor">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 mt-3">Create account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer py-4 text-center">
+        <div class="container">
+            <p class="mb-0">© 2026 Uber Boda. Ride smarter, every day.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

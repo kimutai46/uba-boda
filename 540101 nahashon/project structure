@@ -1,0 +1,15 @@
+uber_boda/
+├── app.py                 # Main Flask application (all API routes)
+├── config.py              # Environment configuration
+├── requirements.txt       # Python dependencies
+├── models/
+│   └── __init__.py        # SQLAlchemy database models
+├── utils/
+│   ├── gps.py             # GPS calculations & Nairobi zones
+│   ├── dispatch.py        # Smart dispatch algorithm
+│   ├── mpesa.py           # M-Pesa Daraja API integration
+│   ├── auth.py            # JWT authentication & security
+│   └── helpers.py         # Helper functions
+├── templates/             # HTML templates
+├── static/                # CSS/JS assets
+└── tests/                 # Test suite

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Dashboard - Uber Boda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-motorcycle me-2"></i>Uber Boda Rider
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/rider-dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#profileModal">
+                            <i class="fas fa-user-circle"></i> <span id="user-name">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="rides">
+                                <i class="fas fa-motorcycle me-2"></i>My Rides
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="earnings">
+                                <i class="fas fa-money-bill-wave me-2"></i>Earnings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="profile">
+                                <i class="fas fa-user-edit me-2"></i>Profile
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard" class="section-content">
+                    <h2 class="mb-4">Rider Dashboard</h2>
+                    
+                    <!-- Status Card -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5>Current Status</h5>
+                                    <div class="d-flex align-items-center">
+                                        <div class="status-indicator me-3" id="status-indicator">
+                                            <span class="badge bg-success" id="status-badge">Online</span>
+                                        </div>
+                                        <button class="btn btn-warning" id="toggle-availability">
+                                            <i class="fas fa-power-off me-2"></i>Go Offline
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row text-center">
+                                        <div class="col-4">
+                                            <h6>Today's Rides</h6>
+                                            <h3 id="today-rides">0</h3>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6>Today's Earnings</h6>
+                                            <h3 id="today-earnings">KES 0</h3>
+                                        </div>
+                                        <div class="col-4">
+                                            <h6>Rating</h6>
+                                            <h3 id="rider-rating">0.0 <i class="fas fa-star text-warning"></i></h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body">
+                                    <h6>Total Rides</h6>
+                                    <h3 id="total-rides">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body">
+                                    <h6>Completed</h6>
+                                    <h3 id="completed-rides">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-dark">
+                                <div class="card-body">
+                                    <h6>Total Earnings</h6>
+                                    <h3 id="total-earnings">KES 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-danger text-white">
+                                <div class="card-body">
+                                    <h6>Cancelled</h6>
+                                    <h3 id="cancelled-rides">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Rides -->
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Rides</h5>
+                            <div id="recent-rides-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rides Section -->
+                <div id="section-rides" class="section-content" style="display:none;">
+                    <h2 class="mb-4">My Rides</h2>
+                    <div id="rider-rides-list"></div>
+                </div>
+
+                <!-- Earnings Section -->
+                <div id="section-earnings" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Earnings</h2>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white">
+                                <div class="card-body">
+                                    <h6>This Week</h6>
+                                    <h3 id="week-earnings">KES 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-info text-white">
+                                <div class="card-body">
+                                    <h6>This Month</h6>
+                                    <h3 id="month-earnings">KES 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-warning text-dark">
+                                <div class="card-body">
+                                    <h6>All Time</h6>
+                                    <h3 id="all-earnings">KES 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="earnings-history"></div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="section-profile" class="section-content" style="display:none;">
+                    <h2 class="mb-4">Rider Profile</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form id="riderProfileForm">
+                                <h5>Personal Information</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="rider-firstname">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="rider-lastname">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="rider-email">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Phone</label>
+                                        <input type="text" class="form-control" id="rider-phone" readonly>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h5>Vehicle Information</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">License Number</label>
+                                        <input type="text" class="form-control" id="rider-license">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Motorcycle Registration</label>
+                                        <input type="text" class="form-control" id="rider-motorcycle-reg">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Motorcycle Model</label>
+                                        <input type="text" class="form-control" id="rider-motorcycle-model">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Motorcycle Color</label>
+                                        <input type="text" class="form-control" id="rider-motorcycle-color">
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-warning">Update Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal fade" id="profileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-circle me-2"></i>Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="profile-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/rider.js"></script>
+</body>
+</html>

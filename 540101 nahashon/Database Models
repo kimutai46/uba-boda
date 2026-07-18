@@ -1,0 +1,10 @@
+| Model                | Purpose                                                                     |
+| -------------------- | --------------------------------------------------------------------------- |
+| `User`               | Base authentication (passenger/rider/admin) with verification               |
+| `RiderProfile`       | Extended rider data: vehicle info, GPS location, earnings stats             |
+| `Ride`               | Complete ride lifecycle: request → dispatch → completion                    |
+| `RideLocation`       | Real-time GPS tracking points during active rides                           |
+| `Rating`             | Dual rating system with category ratings (driving skill, punctuality, etc.) |
+| `PaymentTransaction` | M-Pesa payment records with receipt tracking                                |
+| `Notification`       | In-app push notifications                                                   |
+| `SurgePricingZone`   | Dynamic pricing zone management                                             |

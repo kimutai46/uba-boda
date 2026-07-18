@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Boda Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">Uber Boda</a>
+    <div class="ms-auto">
+      <a class="btn btn-warning" href="/">Back Home</a>
+    </div>
+  </div>
+</nav>
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="dashboard-hero card-gradient">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <p class="eyebrow">Passenger control center</p>
+            <h2 class="fw-bold">Ready for your next smart ride?</h2>
+            <p class="mb-0">Book your trip, choose exact pickup and dropoff from a live map, and track your ride in real time.</p>
+          </div>
+          <span class="pill-pill">Live now</span>
+        </div>
+      </div>
+      <div class="feature-card mt-4">
+        <h4><i class="fas fa-map-marked-alt me-2"></i>Book a ride</h4>
+        <div class="row g-3 mt-2">
+          <div class="col-md-6">
+            <label class="form-label">Pickup</label>
+            <input class="form-control" id="pickupAddress" list="nairobiPlacesList" placeholder="Type a location (e.g. Westlands) or pick a preset" autocomplete="off">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Dropoff</label>
+            <input class="form-control" id="dropoffAddress" list="nairobiPlacesList" placeholder="Type a location (e.g. Karen) or pick a preset" autocomplete="off">
+          </div>
+        </div>
+        <datalist id="nairobiPlacesList"></datalist>
+        <div class="form-text mb-2">No Google Maps key is configured, so type any Nairobi area name manually (suggestions will appear) — coordinates are matched automatically.</div>
+        <div class="map-shell mt-3" id="mapShell">
+          <div id="mapCanvas" class="map-canvas">
+            <div class="map-overlay">
+              <div class="fw-bold">Live map view</div>
+              <div class="small text-muted">Google Maps will appear here when a key is configured.</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 d-flex flex-wrap gap-2">
+          <button class="btn btn-warning" id="setPickupBtn">Use Nairobi CBD</button>
+          <button class="btn btn-outline-dark" id="setDropoffBtn">Use Westlands</button>
+          <button class="btn btn-success" id="requestRideBtn">Request ride</button>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-md-6">
+            <label class="form-label">Payment option</label>
+            <select class="form-select" id="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="mpesa">M-Pesa</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Phone for M-Pesa</label>
+            <input class="form-control" id="mpesaPhone" placeholder="2547XXXXXXXX">
+          </div>
+        </div>
+        <div id="dashboardMessage" class="alert alert-info mt-3 mb-0 d-none"></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="dashboard-panel">
+        <h4 class="fw-bold">Ride status</h4>
+        <div id="rideStatusPanel" class="mt-3">
+          <div class="mini-stat"><small>Status</small><strong id="rideStatusText">No active ride</strong></div>
+          <div class="mini-stat mt-3"><small>ETA</small><strong id="rideEtaText">--</strong></div>
+          <div class="mini-stat mt-3"><small>Driver</small><strong id="rideDriverText">Waiting for match</strong></div>
+          <div class="mini-stat mt-3"><small>Fare</small><strong id="rideFareText">--</strong></div>
+          <div class="mini-stat mt-3"><small>Live tracking</small><strong id="rideTrackingText">No ride to track yet.</strong></div>
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-2" id="passengerActionButtons">
+          <button class="btn btn-outline-danger btn-sm" data-action="cancel-ride">Cancel ride</button>
+          <button class="btn btn-primary btn-sm" data-action="complete-ride">Complete ride</button>
+          <button class="btn btn-success btn-sm" data-action="pay-ride">Pay now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
